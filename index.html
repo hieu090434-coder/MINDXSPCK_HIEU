@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minh Hiếu Store - Cửa hàng bóng rổ chính hãng từ A-Z. Cung cấp bóng rổ Molten, Wilson, Spalding, giày Nike, Adidas, UA và áo đấu NBA chất lượng cao.">
+  <title>Minh Hiếu Store | Đồ Bóng Rổ Chính Hãng Từ A Đến Z</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🏀 <span>Minh Hiếu Store</span></a>
+      <button class="nav-toggle" aria-label="Mở menu điều hướng">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active">Trang chủ</a></li>
+        <li><a href="products.html" class="nav-link">Sản phẩm</a></li>
+        <li><a href="auth.html#login" class="nav-link">Đăng nhập</a></li>
+        <li><a href="auth.html#register" class="nav-link">Đăng ký</a></li>
+        <li>
+          <div class="cart-widget">
+            Giỏ hàng <span class="cart-count">0</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main>
+    
+    <!-- Hero Banner Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tagline">Nâng Tầm Đam Mê</span>
+        <h1>BỨT PHÁ BẢN THÂN<br>DẪN ĐẦU MỌI TRẬN ĐẤU</h1>
+        <p>Cung cấp giày bóng rổ, bóng thi đấu và trang phục thể thao chính hãng từ các thương hiệu lớn Nike, Adidas, Molten, Wilson. Nơi đam mê của bạn được tỏa sáng rực rỡ.</p>
+        <div class="hero-buttons">
+          <a href="products.html" class="btn btn-primary">Mua Ngay</a>
+          <a href="#categories" class="btn btn-outline" style="color: white; border-color: white;">Khám Phá</a>
+        </div>
+      </div>
+      <div class="scroll-down" onclick="document.getElementById('categories').scrollIntoView({behavior: 'smooth'})">
+        <span>Cuộn xuống</span>
+        <div class="scroll-down-icon"></div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+      <h2 class="section-title">Danh Mục Sản Phẩm</h2>
+      <div class="categories-grid">
+        
+        <!-- Category 1: Basketball -->
+        <a href="products.html" class="category-card">
+          <img src="images/wilson-evolution.jpg" alt="Bóng rổ chuyên nghiệp" class="category-img">
+          <div class="category-content">
+            <h3>Bóng Rổ</h3>
+            <span>Khám phá ngay</span>
+          </div>
+        </a>
+
+        <!-- Category 2: Shoes -->
+        <a href="products.html" class="category-card">
+          <img src="images/nike-kyrie-7.jpg" alt="Giày bóng rổ chính hãng" class="category-img">
+          <div class="category-content">
+            <h3>Giày Bóng Rổ</h3>
+            <span>Khám phá ngay</span>
+          </div>
+        </a>
+
+        <!-- Category 3: Apparel & Accessories -->
+        <a href="products.html" class="category-card">
+          <img src="images/chicago-bulls-retro.jpg" alt="Áo đấu và phụ kiện bóng rổ" class="category-img">
+          <div class="category-content">
+            <h3>Áo Đấu & Phụ Kiện</h3>
+            <span>Khám phá ngay</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-section">
+      <div class="featured-container">
+        <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+        <div class="products-grid">
+
+          <!-- Product 1: Molten GG7X -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <span class="product-badge hot">Bán Chạy</span>
+              <img src="images/molten-gg7x.jpg" alt="Bóng rổ Molten GG7X" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Bóng rổ</span>
+              <h3 class="product-title">Bóng rổ Molten GG7X</h3>
+              <p class="product-desc">Chất liệu da PU cao cấp, bám tay tốt, thích hợp cho cả thi đấu trong nhà và ngoài trời.</p>
+              <div class="product-price-row">
+                <span class="product-price">1.250.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm bóng rổ Molten GG7X vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2: Nike Kyrie 7 -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <span class="product-badge hot">Hot</span>
+              <img src="images/nike-kyrie-7.jpg" alt="Giày Nike Kyrie 7" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Giày bóng rổ</span>
+              <h3 class="product-title">Giày Nike Kyrie 7 "Day 1"</h3>
+              <p class="product-desc">Thiết kế cổ lửng ôm chân, đệm Air Zoom Turbo nhạy bén và mặt đế cao su bám sân cực tốt.</p>
+              <div class="product-price-row">
+                <span class="product-price">3.450.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm giày Nike Kyrie 7 vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3: Chicago Bulls Retro -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <span class="product-badge">Retro</span>
+              <img src="images/chicago-bulls-retro.jpg" alt="Áo đấu Chicago Bulls Retro" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Áo đấu & Phụ kiện</span>
+              <h3 class="product-title">Áo đấu Chicago Bulls Retro #23</h3>
+              <p class="product-desc">Áo đấu huyền thoại Chicago Bulls số 23 của Michael Jordan, chất liệu vải mesh tổ ong siêu thoáng khí.</p>
+              <div class="product-price-row">
+                <span class="product-price">850.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm áo đấu Chicago Bulls vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4: Spalding TF-150 -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="images/spalding-tf150.jpg" alt="Bóng rổ Spalding TF-150" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Bóng rổ</span>
+              <h3 class="product-title">Bóng rổ Spalding TF-150</h3>
+              <p class="product-desc">Chất liệu cao su siêu bền bỉ, thiết kế rãnh bóng sâu, tối ưu cho tập luyện ngoài trời (outdoor).</p>
+              <div class="product-price-row">
+                <span class="product-price">450.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm bóng rổ Spalding vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5: Adidas Harden Vol 5 -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <span class="product-badge new">Mới</span>
+              <img src="images/adidas-harden-vol5.jpg" alt="Giày Adidas Harden Vol 5" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Giày bóng rổ</span>
+              <h3 class="product-title">Giày Adidas Harden Vol 5</h3>
+              <p class="product-desc">Công nghệ đệm Boost êm ái kết hợp Lightstrike siêu nhẹ giúp phản hồi lực cực nhanh trong mỗi bước chạy.</p>
+              <div class="product-price-row">
+                <span class="product-price">2.890.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm giày Adidas Harden vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6: LA Lakers Lebron James -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="images/lakers-lebron-james.jpg" alt="Áo đấu LA Lakers" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Áo đấu & Phụ kiện</span>
+              <h3 class="product-title">Áo đấu LA Lakers #23 Lebron James</h3>
+              <p class="product-desc">Áo đấu Los Angeles Lakers số 23 Lebron James màu vàng truyền thống, chất vải co giãn và thấm hút tốt.</p>
+              <div class="product-price-row">
+                <span class="product-price">950.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm áo đấu LA Lakers vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 7: Wilson Evolution -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <span class="product-badge hot">Best Seller</span>
+              <img src="images/wilson-evolution.jpg" alt="Bóng rổ Wilson Evolution" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Bóng rổ</span>
+              <h3 class="product-title">Bóng rổ Wilson Evolution</h3>
+              <p class="product-desc">Bóng thi đấu trong nhà (indoor) số 1 thế giới, chất liệu da Microfiber cực mềm mại và bền bỉ.</p>
+              <div class="product-price-row">
+                <span class="product-price">1.850.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm bóng rổ Wilson vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 8: UA Curry Flow 8 -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <span class="product-badge hot">Hot</span>
+              <img src="images/under-armour-curry-8.jpg" alt="Giày Under Armour Curry Flow 8" class="product-img">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Giày bóng rổ</span>
+              <h3 class="product-title">Giày UA Curry Flow 8</h3>
+              <p class="product-desc">Công nghệ đế Flow không cao su siêu nhẹ, đem lại độ bám sân tuyệt đối và khả năng đảo hướng linh hoạt.</p>
+              <div class="product-price-row">
+                <span class="product-price">3.990.000 VNĐ</span>
+                <button class="add-to-cart-btn" aria-label="Thêm giày Curry Flow 8 vào giỏ hàng">🛒</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+          <a href="products.html" class="btn btn-outline">Xem Tất Cả Sản Phẩm</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <h3>🏀 <span>Minh Hiếu Store</span></h3>
+        <p>Nơi cung cấp các sản phẩm bóng rổ chính hãng, chất lượng cao hàng đầu Việt Nam. Đồng hành cùng đam mê của bạn trên mọi sân đấu.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">F</a>
+          <a href="#" class="social-link" aria-label="Instagram">I</a>
+          <a href="#" class="social-link" aria-label="Youtube">Y</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Danh mục chính</h4>
+        <ul>
+          <li><a href="products.html">Bóng Rổ</a></li>
+          <li><a href="products.html">Giày Bóng Rổ</a></li>
+          <li><a href="products.html">Áo Đấu & Phụ Kiện</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Hỗ trợ khách hàng</h4>
+        <ul>
+          <li><a href="#">Chính sách giao hàng</a></li>
+          <li><a href="#">Chính sách bảo hành</a></li>
+          <li><a href="#">Hướng dẫn chọn size</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Liên hệ với chúng tôi</h4>
+        <p><strong>Địa chỉ:</strong> 123 Đường Sân Bóng, Quận 1, TP. Hồ Chí Minh</p>
+        <p><strong>Hotline:</strong> 0909.123.456</p>
+        <p><strong>Email:</strong> support@hieustore.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Minh Hiếu Store - Nơi đam mê tỏa sáng.</p>
+      <p>Thiết kế bởi Minh Hiếu</p>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

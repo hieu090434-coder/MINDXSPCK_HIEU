@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng nhập hoặc đăng ký tài khoản Minh Hiếu Store để mua sắm và nhận các ưu đãi thành viên bóng rổ tốt nhất.">
+  <title>Tài Khoản | Minh Hiếu Store</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🏀 <span>Minh Hiếu Store</span></a>
+      <button class="nav-toggle" aria-label="Mở menu điều hướng">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+        <li><a href="products.html" class="nav-link">Sản phẩm</a></li>
+        <li><a href="auth.html#login" class="nav-link" id="navLoginLink">Đăng nhập</a></li>
+        <li><a href="auth.html#register" class="nav-link" id="navRegisterLink">Đăng ký</a></li>
+        <li>
+          <div class="cart-widget">
+            Giỏ hàng <span class="cart-count">0</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main>
+    
+    <!-- Auth Section -->
+    <section class="auth-wrapper">
+      <div class="auth-card">
+        
+        <!-- Auth Tabs Header -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Đăng Nhập</button>
+          <button class="auth-tab" data-tab="register">Đăng Ký</button>
+        </div>
+        
+        <!-- Login Form Container -->
+        <div id="loginFormContainer" class="form-container active">
+          <form id="loginForm" class="auth-form" novalidate>
+            <!-- Username Input -->
+            <div class="form-group">
+              <label for="username" class="form-label">Tên tài khoản hoặc Email</label>
+              <input type="text" id="username" class="input-control" placeholder="Nhập email hoặc tên đăng nhập">
+              <div class="error-message">Vui lòng nhập tài khoản.</div>
+            </div>
+            
+            <!-- Password Input -->
+            <div class="form-group">
+              <label for="password" class="form-label">Mật khẩu</label>
+              <input type="password" id="loginPassword" class="input-control" placeholder="••••••••">
+              <div class="error-message">Vui lòng nhập mật khẩu.</div>
+            </div>
+            
+            <!-- Form Options -->
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" id="remember"> Ghi nhớ đăng nhập
+              </label>
+              <a href="#" class="forgot-password">Quên mật khẩu?</a>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="auth-btn">Đăng Nhập</button>
+          </form>
+          
+          <div class="auth-footer">
+            Chưa có tài khoản? <button class="auth-link" onclick="switchAuthTab('register')">Đăng ký ngay</button>
+          </div>
+        </div>
+
+        <!-- Register Form Container -->
+        <div id="registerFormContainer" class="form-container">
+          <form id="registerForm" class="auth-form" novalidate>
+            <!-- Full Name Input -->
+            <div class="form-group">
+              <label for="fullName" class="form-label">Họ và tên</label>
+              <input type="text" id="fullName" class="input-control" placeholder="Nhập họ và tên của bạn">
+              <div class="error-message">Vui lòng nhập họ tên.</div>
+            </div>
+
+            <!-- Email Input -->
+            <div class="form-group">
+              <label for="email" class="form-label">Địa chỉ Email</label>
+              <input type="email" id="email" class="input-control" placeholder="example@gmail.com">
+              <div class="error-message">Vui lòng nhập địa chỉ email hợp lệ.</div>
+            </div>
+            
+            <!-- Password Input -->
+            <div class="form-group">
+              <label for="registerPassword" class="form-label">Mật khẩu</label>
+              <input type="password" id="registerPassword" class="input-control" placeholder="Tối thiểu 6 ký tự">
+              <div class="error-message">Mật khẩu phải chứa ít nhất 6 ký tự.</div>
+            </div>
+
+            <!-- Confirm Password Input -->
+            <div class="form-group">
+              <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
+              <input type="password" id="confirmPassword" class="input-control" placeholder="Nhập lại mật khẩu">
+              <div class="error-message">Mật khẩu nhập lại không khớp.</div>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="auth-btn">Đăng Ký</button>
+          </form>
+          
+          <div class="auth-footer">
+            Đã có tài khoản? <button class="auth-link" onclick="switchAuthTab('login')">Đăng nhập ngay</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <h3>🏀 <span>Minh Hiếu Store</span></h3>
+        <p>Nơi cung cấp các sản phẩm bóng rổ chính hãng, chất lượng cao hàng đầu Việt Nam. Đồng hành cùng đam mê của bạn trên mọi sân đấu.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">F</a>
+          <a href="#" class="social-link" aria-label="Instagram">I</a>
+          <a href="#" class="social-link" aria-label="Youtube">Y</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Danh mục chính</h4>
+        <ul>
+          <li><a href="products.html">Bóng Rổ</a></li>
+          <li><a href="products.html">Giày Bóng Rổ</a></li>
+          <li><a href="products.html">Áo Đấu & Phụ Kiện</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Hỗ trợ khách hàng</h4>
+        <ul>
+          <li><a href="#">Chính sách giao hàng</a></li>
+          <li><a href="#">Chính sách bảo hành</a></li>
+          <li><a href="#">Hướng dẫn chọn size</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Liên hệ với chúng tôi</h4>
+        <p><strong>Địa chỉ:</strong> 123 Đường Sân Bóng, Quận 1, TP. Hồ Chí Minh</p>
+        <p><strong>Hotline:</strong> 0909.123.456</p>
+        <p><strong>Email:</strong> support@hieustore.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Minh Hiếu Store - Nơi đam mê tỏa sáng.</p>
+      <p>Thiết kế bởi Minh Hiếu</p>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
