@@ -1,11 +1,138 @@
+// --- Toast Notification Logic ---
+window.showToast = (message, type = 'success') => {
+  const toastContainer = document.getElementById('toastContainer');
+  if (!toastContainer) return;
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  
+  const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+  
+  toast.innerHTML = `
+    <div class="toast-icon">${icon}</div>
+    <div class="toast-message">${message}</div>
+    <button class="toast-close">&times;</button>
+  `;
+  
+  toastContainer.appendChild(toast);
+  
+  // Trigger reflow for animation
+  setTimeout(() => toast.classList.add('show'), 10);
+  
+  // Close button logic
+  const closeBtn = toast.querySelector('.toast-close');
+  closeBtn.addEventListener('click', () => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  });
+  
+  // Auto remove after 3s
+  setTimeout(() => {
+    if (toast.parentElement) {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 300);
+    }
+  }, 3000);
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Header Scroll Effect
+  // --- Theme Toggle Logic ---
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = themeToggle ? themeToggle.querySelector('.theme-icon') : null;
+  
+  const currentTheme = localStorage.getItem('minh_hieu_theme') || 'light';
+  if (currentTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    if (themeIcon) themeIcon.textContent = '☀️';
+  }
+  
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('minh_hieu_theme', 'light');
+        if (themeIcon) themeIcon.textContent = '🌙';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('minh_hieu_theme', 'dark');
+        if (themeIcon) themeIcon.textContent = '☀️';
+      }
+    });
+  }
+
+  // --- Auth State Logic ---
+  const checkAuthState = () => {
+    const currentUserStr = localStorage.getItem('currentUser');
+    const authLink = document.querySelector('.nav-menu a[href="auth.html"]');
+    
+    if (currentUserStr && authLink) {
+      const currentUser = JSON.parse(currentUserStr);
+      
+      // Đổi chữ "Tài khoản" thành Tên người dùng có icon dropdown
+      const firstName = currentUser.fullName.split(' ').pop();
+      authLink.innerHTML = `Hi, ${firstName} <span style="font-size: 0.8em; margin-left: 2px;">▼</span>`;
+      authLink.href = '#';
+      authLink.classList.add('logged-in-user');
+      
+      const parentLi = authLink.parentElement;
+      parentLi.classList.add('user-dropdown-container');
+      
+      // Tạo dropdown menu
+      const dropdownMenu = document.createElement('div');
+      dropdownMenu.className = 'user-dropdown-menu';
+      
+      // Tạo nút Đăng xuất
+      const logoutBtn = document.createElement('a');
+      logoutBtn.href = '#';
+      logoutBtn.className = 'logout-btn';
+      logoutBtn.innerHTML = 'Đăng xuất <span>🚪</span>';
+      
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('currentUser');
+        if (window.showToast) {
+          window.showToast('Đã đăng xuất thành công!', 'success');
+        }
+        setTimeout(() => window.location.reload(), 1000);
+      });
+      
+      dropdownMenu.appendChild(logoutBtn);
+      parentLi.appendChild(dropdownMenu);
+      
+      // Sự kiện bấm vào tên để mở dropdown (hỗ trợ mobile tốt hơn)
+      authLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownMenu.classList.toggle('active');
+      });
+      
+      // Đóng dropdown khi click ra ngoài
+      document.addEventListener('click', (e) => {
+        if (!parentLi.contains(e.target)) {
+          dropdownMenu.classList.remove('active');
+        }
+      });
+    }
+  };
+  checkAuthState();
+
+  // 1. Header & 3D Shoe Scroll Effect
   const header = document.querySelector('header');
+  const heroShoe = document.getElementById('heroShoe');
+  
   const handleScroll = () => {
+    // Header scrolled effect
     if (window.scrollY > 50) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
+    }
+    
+    // 3D Shoe Rotate on Scroll
+    if (heroShoe) {
+      const scrollY = window.scrollY;
+      const rotateDeg = (scrollY * 0.5) % 360; // adjust speed by changing 0.5
+      heroShoe.setAttribute('camera-orbit', `${rotateDeg}deg 75deg 105%`);
     }
   };
   
@@ -155,7 +282,26 @@ document.addEventListener('DOMContentLoaded', () => {
     cartDrawerOverlay.addEventListener('click', closeCart);
   }
 
-  // Add Item to Cart
+  // Expose add to cart globally
+  window.addToCart = (itemName, itemPrice, itemImg, itemQty = 1) => {
+    const existingItem = cart.find(item => item.name === itemName);
+    if (existingItem) {
+      existingItem.quantity += itemQty;
+    } else {
+      cart.push({
+        name: itemName,
+        price: itemPrice,
+        img: itemImg,
+        quantity: itemQty
+      });
+    }
+    saveCart();
+    renderCart();
+    window.showToast(`Đã thêm <strong>${itemName}</strong> vào giỏ hàng!`, 'success');
+    openCart();
+  };
+
+  // Add Item to Cart (from Product Cards)
   document.body.addEventListener('click', (e) => {
     const btn = e.target.closest('.add-to-cart-btn');
     if (btn) {
@@ -166,22 +312,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const price = card.querySelector('.product-price').textContent.trim();
         const img = card.querySelector('.product-img').src;
 
-        // Check if item exists in cart
-        const existingItem = cart.find(item => item.name === name);
-        if (existingItem) {
-          existingItem.quantity += 1;
-        } else {
-          cart.push({
-            name,
-            price,
-            img,
-            quantity: 1
-          });
+        if(window.addToCart) {
+          window.addToCart(name, price, img, 1);
         }
-
-        saveCart();
-        renderCart();
-        openCart(); // Show cart immediately for feedback
       }
     }
   });
@@ -213,10 +346,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (cartCheckoutBtn) {
     cartCheckoutBtn.addEventListener('click', () => {
       if (cart.length === 0) {
-        alert('Giỏ hàng trống! Hãy thêm sản phẩm trước khi thanh toán.');
+        window.showToast('Giỏ hàng trống! Hãy thêm sản phẩm trước khi thanh toán.', 'error');
         return;
       }
-      alert('Cảm ơn bạn đã tin tưởng mua sắm tại Minh Hiếu Store! Đơn hàng của bạn đã được ghi nhận thành công và đang được chuẩn bị giao đi.');
+      window.showToast('Thanh toán thành công! Đơn hàng đang được xử lý.', 'success');
       cart = [];
       saveCart();
       renderCart();
@@ -250,5 +383,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     });
+  }
+
+  // 5. Scroll Reveal Fallback (For browsers not supporting animation-timeline)
+  if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // Optional: stop observing once revealed
+          // observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const animatedCards = document.querySelectorAll('.category-card, .product-card');
+    animatedCards.forEach(card => revealObserver.observe(card));
+    
+    // In case of filtering, immediately make visible elements that are in viewport
+    const checkVisibility = () => {
+      animatedCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          card.classList.add('is-visible');
+        }
+      });
+    };
+    
+    // Call after a short delay to allow layout
+    setTimeout(checkVisibility, 100);
   }
 });

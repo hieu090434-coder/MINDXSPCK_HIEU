@@ -1,0 +1,39 @@
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <h3>🏀 <span>Minh Hiếu Store</span></h3>
+        <p>Nơi cung cấp các sản phẩm bóng rổ chính hãng, chất lượng cao hàng đầu Việt Nam. Đồng hành cùng đam mê của bạn trên mọi sân đấu.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">F</a>
+          <a href="#" class="social-link" aria-label="Instagram">I</a>
+          <a href="#" class="social-link" aria-label="Youtube">Y</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Danh mục chính</h4>
+        <ul>
+          <li><a href="products.html">Bóng Rổ</a></li>
+          <li><a href="products.html">Giày Bóng Rổ</a></li>
+          <li><a href="products.html">Áo Đấu & Phụ Kiện</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Hỗ trợ khách hàng</h4>
+        <ul>
+          <li><a href="#">Chính sách giao hàng</a></li>
+          <li><a href="#">Chính sách bảo hành</a></li>
+          <li><a href="#">Hướng dẫn chọn size</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Liên hệ với chúng tôi</h4>
+        <p><strong>Địa chỉ:</strong> 123 Đường Sân Bóng, Quận 1, TP. Hồ Chí Minh</p>
+        <p><strong>Hotline:</strong> 0909.123.456</p>
+        <p><strong>Email:</strong> support@hieustore.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Minh Hiếu Store - Nơi đam mê tỏa sáng.</p>
+      <p>Thiết kế bởi Minh Hiếu</p>
+    </div>
+  </footer>

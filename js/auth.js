@@ -1,68 +1,37 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // --- Tab Switching Logic ---
-  const tabs = document.querySelectorAll('.auth-tab');
-  const formContainers = document.querySelectorAll('.form-container');
+  // --- Sliding Overlay Logic ---
+  const signUpButton = document.getElementById('signUpBtn');
+  const signInButton = document.getElementById('signInBtn');
+  const container = document.getElementById('authSlidingContainer');
 
-  window.switchAuthTab = (tabName) => {
-    // Update tabs active state
-    tabs.forEach(tab => {
-      if (tab.getAttribute('data-tab') === tabName) {
-        tab.classList.add('active');
-      } else {
-        tab.classList.remove('active');
-      }
+  if (signUpButton && signInButton && container) {
+    signUpButton.addEventListener('click', () => {
+      container.classList.add('right-panel-active');
     });
 
-    // Update form visibility
-    formContainers.forEach(container => {
-      if (container.id === `${tabName}FormContainer`) {
-        container.classList.add('active');
-      } else {
-        container.classList.remove('active');
-      }
+    signInButton.addEventListener('click', () => {
+      container.classList.remove('right-panel-active');
     });
+  }
 
-    // Update navigation links active states if they exist on this page
-    const navLoginLink = document.getElementById('navLoginLink');
-    const navRegisterLink = document.getElementById('navRegisterLink');
-    if (navLoginLink && navRegisterLink) {
-      if (tabName === 'login') {
-        navLoginLink.classList.add('active');
-        navRegisterLink.classList.remove('active');
-      } else {
-        navLoginLink.classList.remove('active');
-        navRegisterLink.classList.add('active');
-      }
-    }
-
-    // Update URL hash without jumping page
-    history.pushState(null, null, `#${tabName}`);
-  };
-
-  // Add event listeners to tabs
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const tabName = tab.getAttribute('data-tab');
-      switchAuthTab(tabName);
-    });
-  });
-
-  // Check URL Hash or Query on Load
+  // Check URL Hash or Query on Load to set initial state
   const initFromURL = () => {
     const hash = window.location.hash.replace('#', '');
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get('tab');
 
-    if (hash === 'register' || tabParam === 'register') {
-      switchAuthTab('register');
-    } else {
-      switchAuthTab('login');
+    if (container) {
+      if (hash === 'register' || tabParam === 'register') {
+        container.classList.add('right-panel-active');
+      } else {
+        container.classList.remove('right-panel-active');
+      }
     }
   };
 
   initFromURL();
 
-  // Listen to hash change event (e.g. clicking header links on the same page)
+  // Listen to hash change event
   window.addEventListener('hashchange', initFromURL);
 
 
@@ -121,8 +90,31 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
       } else {
         e.preventDefault();
-        alert('Đăng nhập thành công! (Bản Demo)');
-        loginForm.reset();
+        
+        // LocalStorage Login Logic
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const foundUser = users.find(u => u.email === usernameInput.value || u.username === usernameInput.value);
+        
+        if (foundUser && foundUser.password === passwordInput.value) {
+          // Login success
+          localStorage.setItem('currentUser', JSON.stringify({
+            fullName: foundUser.fullName,
+            email: foundUser.email
+          }));
+          
+          if (window.showToast) {
+            window.showToast(`Chào mừng ${foundUser.fullName} trở lại!`, 'success');
+          }
+          loginForm.reset();
+          
+          // Redirect to home page after a short delay
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        } else {
+          // Login failed
+          showError(passwordInput, 'Tài khoản hoặc mật khẩu không chính xác.');
+        }
       }
     });
   }
@@ -198,8 +190,37 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
       } else {
         e.preventDefault();
-        alert('Đăng ký tài khoản thành công! (Bản Demo)');
+        
+        // LocalStorage Register Logic
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // Check if email already exists
+        const userExists = users.some(u => u.email === emailInput.value);
+        if (userExists) {
+          showError(emailInput, 'Email này đã được đăng ký.');
+          return;
+        }
+        
+        // Create new user
+        const newUser = {
+          fullName: fullNameInput.value.trim(),
+          email: emailInput.value.trim(),
+          username: emailInput.value.trim().split('@')[0], // simple username from email
+          password: passwordInput.value
+        };
+        
+        users.push(newUser);
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        if (window.showToast) {
+          window.showToast('Đăng ký tài khoản thành công! Vui lòng đăng nhập.', 'success');
+        }
         registerForm.reset();
+        
+        // Slide back to login panel
+        setTimeout(() => {
+          container.classList.remove('right-panel-active');
+        }, 1000);
       }
     });
   }

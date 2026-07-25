@@ -22,17 +22,25 @@
         <span></span>
         <span></span>
       </button>
-      <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-        <li><a href="products.html" class="nav-link active">Sản phẩm</a></li>
-        <li><a href="auth.html#login" class="nav-link">Đăng nhập</a></li>
-        <li><a href="auth.html#register" class="nav-link">Đăng ký</a></li>
-        <li>
+      <!-- Menu chính (Giữa) -->
+      <div class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="products.html" class="nav-link active">Sản phẩm</a></li>
+          <li><a href="about.html" class="nav-link">Về chúng tôi</a></li>
+        </ul>
+
+        <!-- Các nút chức năng (Phải) -->
+        <div class="nav-actions">
           <div class="cart-widget">
             Giỏ hàng <span class="cart-count">0</span>
           </div>
-        </li>
-      </ul>
+          <a href="auth.html" class="auth-btn" id="authLink">Tài khoản</a>
+          <button id="themeToggle" class="theme-toggle-btn" aria-label="Chuyển đổi giao diện Sáng/Tối">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -59,203 +67,15 @@
     <section class="products-container">
       <div class="products-grid">
 
-        <!-- Product 1: Molten GG7X (Basketball) -->
-        <div class="product-card" data-category="basketball">
-          <div class="product-img-wrapper">
-            <span class="product-badge hot">Bán Chạy</span>
-            <img src="images/molten-gg7x.jpg" alt="Bóng rổ Molten GG7X" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Bóng rổ</span>
-            <h3 class="product-title">Bóng rổ Molten GG7X</h3>
-            <p class="product-desc">Chất liệu da PU cao cấp, bám tay tốt, thích hợp cho cả thi đấu trong nhà và ngoài trời.</p>
-            <div class="product-price-row">
-              <span class="product-price">1.250.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm bóng rổ Molten GG7X vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 2: Nike Kyrie 7 (Shoes) -->
-        <div class="product-card" data-category="shoes">
-          <div class="product-img-wrapper">
-            <span class="product-badge hot">Hot</span>
-            <img src="images/nike-kyrie-7.jpg" alt="Giày Nike Kyrie 7" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Giày bóng rổ</span>
-            <h3 class="product-title">Giày Nike Kyrie 7 "Day 1"</h3>
-            <p class="product-desc">Thiết kế cổ lửng ôm chân, đệm Air Zoom Turbo nhạy bén và mặt đế cao su bám sân cực tốt.</p>
-            <div class="product-price-row">
-              <span class="product-price">3.450.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm giày Nike Kyrie 7 vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 3: Chicago Bulls Retro (Apparel) -->
-        <div class="product-card" data-category="apparel">
-          <div class="product-img-wrapper">
-            <span class="product-badge">Retro</span>
-            <img src="images/chicago-bulls-retro.jpg" alt="Áo đấu Chicago Bulls Retro" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Áo đấu & Phụ kiện</span>
-            <h3 class="product-title">Áo đấu Chicago Bulls Retro #23</h3>
-            <p class="product-desc">Áo đấu huyền thoại Chicago Bulls số 23 của Michael Jordan, chất liệu vải mesh tổ ong siêu thoáng khí.</p>
-            <div class="product-price-row">
-              <span class="product-price">850.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm áo đấu Chicago Bulls vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 4: Spalding TF-150 (Basketball) -->
-        <div class="product-card" data-category="basketball">
-          <div class="product-img-wrapper">
-            <img src="images/spalding-tf150.jpg" alt="Bóng rổ Spalding TF-150" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Bóng rổ</span>
-            <h3 class="product-title">Bóng rổ Spalding TF-150</h3>
-            <p class="product-desc">Chất liệu cao su siêu bền bỉ, thiết kế rãnh bóng sâu, tối ưu cho tập luyện ngoài trời (outdoor).</p>
-            <div class="product-price-row">
-              <span class="product-price">450.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm bóng rổ Spalding vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 5: Adidas Harden Vol 5 (Shoes) -->
-        <div class="product-card" data-category="shoes">
-          <div class="product-img-wrapper">
-            <span class="product-badge new">Mới</span>
-            <img src="images/adidas-harden-vol5.jpg" alt="Giày Adidas Harden Vol 5" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Giày bóng rổ</span>
-            <h3 class="product-title">Giày Adidas Harden Vol 5</h3>
-            <p class="product-desc">Công nghệ đệm Boost êm ái kết hợp Lightstrike siêu nhẹ giúp phản hồi lực cực nhanh trong mỗi bước chạy.</p>
-            <div class="product-price-row">
-              <span class="product-price">2.890.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm giày Adidas Harden vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 6: LA Lakers Lebron James (Apparel) -->
-        <div class="product-card" data-category="apparel">
-          <div class="product-img-wrapper">
-            <img src="images/lakers-lebron-james.jpg" alt="Áo đấu LA Lakers" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Áo đấu & Phụ kiện</span>
-            <h3 class="product-title">Áo đấu LA Lakers #23 Lebron James</h3>
-            <p class="product-desc">Áo đấu Los Angeles Lakers số 23 Lebron James màu vàng truyền thống, chất vải co giãn và thấm hút tốt.</p>
-            <div class="product-price-row">
-              <span class="product-price">950.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm áo đấu LA Lakers vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 7: Wilson Evolution (Basketball) -->
-        <div class="product-card" data-category="basketball">
-          <div class="product-img-wrapper">
-            <span class="product-badge hot">Best Seller</span>
-            <img src="images/wilson-evolution.jpg" alt="Bóng rổ Wilson Evolution" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Bóng rổ</span>
-            <h3 class="product-title">Bóng rổ Wilson Evolution</h3>
-            <p class="product-desc">Bóng thi đấu trong nhà (indoor) số 1 thế giới, chất liệu da Microfiber cực mềm mại và bền bỉ.</p>
-            <div class="product-price-row">
-              <span class="product-price">1.850.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm bóng rổ Wilson vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 8: UA Curry Flow 8 (Shoes) -->
-        <div class="product-card" data-category="shoes">
-          <div class="product-img-wrapper">
-            <span class="product-badge hot">Hot</span>
-            <img src="images/under-armour-curry-8.jpg" alt="Giày Under Armour Curry Flow 8" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Giày bóng rổ</span>
-            <h3 class="product-title">Giày UA Curry Flow 8</h3>
-            <p class="product-desc">Công nghệ đế Flow không cao su siêu nhẹ, đem lại độ bám sân tuyệt đối và khả năng đảo hướng linh hoạt.</p>
-            <div class="product-price-row">
-              <span class="product-price">3.990.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm giày Curry Flow 8 vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 9: Boston Celtics Jayson Tatum (Apparel) -->
-        <div class="product-card" data-category="apparel">
-          <div class="product-img-wrapper">
-            <img src="images/celtics-tatum.jpg" alt="Áo đấu Boston Celtics" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Áo đấu & Phụ kiện</span>
-            <h3 class="product-title">Áo đấu Celtics #0 Jayson Tatum</h3>
-            <p class="product-desc">Áo đấu Boston Celtics số 0 Tatum màu xanh lá đặc trưng, chất thun co giãn chuyên dụng cho tập luyện.</p>
-            <div class="product-price-row">
-              <span class="product-price">890.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm áo đấu Celtics vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 10: Nike Elite Socks (Apparel) -->
-        <div class="product-card" data-category="apparel">
-          <div class="product-img-wrapper">
-            <img src="images/nike-elite-socks.jpg" alt="Vớ bóng rổ Nike Elite" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Áo đấu & Phụ kiện</span>
-            <h3 class="product-title">Vớ bóng rổ Nike Elite Socks</h3>
-            <p class="product-desc">Đệm lót êm ái vùng gót và mũi chân, chống trơn trượt hiệu quả và bảo vệ bàn chân tối ưu.</p>
-            <div class="product-price-row">
-              <span class="product-price">250.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm vớ Nike Elite vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 11: Hoop Net (Apparel) -->
-        <div class="product-card" data-category="apparel">
-          <div class="product-img-wrapper">
-            <img src="images/basketball-hoop-net.jpg" alt="Lưới bóng rổ xịn" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Áo đấu & Phụ kiện</span>
-            <h3 class="product-title">Lưới bóng rổ xịn Heavy Duty</h3>
-            <p class="product-desc">Sợi nylon cao cấp siêu dày, chống mài mòn và chịu được mọi thời tiết khắc nghiệt ngoài trời.</p>
-            <div class="product-price-row">
-              <span class="product-price">180.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm lưới bóng rổ vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product 12: Nike Arm Sleeve (Apparel) -->
-        <div class="product-card" data-category="apparel">
-          <div class="product-img-wrapper">
-            <img src="images/nike-arm-sleeve.jpg" alt="Băng tay nén cơ Nike Pro" class="product-img">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Áo đấu & Phụ kiện</span>
-            <h3 class="product-title">Băng tay nén cơ Nike Pro Sleeve</h3>
-            <p class="product-desc">Băng khuỷu tay co giãn 4 chiều giúp nén cơ, tăng tuần hoàn máu và bảo vệ khỏi va quệt trầy xước.</p>
-            <div class="product-price-row">
-              <span class="product-price">320.000 VNĐ</span>
-              <button class="add-to-cart-btn" aria-label="Thêm băng tay Nike Pro vào giỏ hàng">🛒</button>
-            </div>
-          </div>
-        </div>
+        <!-- Danh sách sản phẩm sẽ được render tự động qua Javascript -->
+        <script>
+          document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.querySelector('.products-grid');
+            if (grid && typeof productsData !== 'undefined') {
+              grid.innerHTML = productsData.map(p => renderProductCard(p)).join('');
+            }
+          });
+        </script>
 
       </div>
     </section>
@@ -303,7 +123,11 @@
     </div>
   </footer>
 
-  <!-- Vanilla JavaScript -->
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/productsData.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

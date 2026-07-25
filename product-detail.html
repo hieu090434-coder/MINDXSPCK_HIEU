@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm | Minh Hiếu Store</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/product-detail.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🏀 <span>Minh Hiếu Store</span></a>
+      <button class="nav-toggle" aria-label="Mở menu điều hướng">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <!-- Menu chính (Giữa) -->
+      <div class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="products.html" class="nav-link active">Sản phẩm</a></li>
+          <li><a href="about.html" class="nav-link">Về chúng tôi</a></li>
+        </ul>
+
+        <!-- Các nút chức năng (Phải) -->
+        <div class="nav-actions">
+          <div class="cart-widget">
+            Giỏ hàng <span class="cart-count">0</span>
+          </div>
+          <a href="auth.html" class="auth-btn" id="authLink">Tài khoản</a>
+          <button id="themeToggle" class="theme-toggle-btn" aria-label="Chuyển đổi giao diện Sáng/Tối">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-container">
+      <ul class="breadcrumb">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><span class="separator">/</span></li>
+        <li><a href="products.html">Sản phẩm</a></li>
+        <li><span class="separator">/</span></li>
+        <li class="active" id="breadcrumbName">Đang tải...</li>
+      </ul>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+      <div class="product-detail-container" id="productDetailContainer">
+        <!-- JS sẽ render nội dung ở đây -->
+        <div class="loading-spinner">Đang tải thông tin sản phẩm...</div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+      <div class="section-header">
+        <h2>SẢN PHẨM TƯƠNG TỰ</h2>
+      </div>
+      <div class="products-grid" id="relatedProductsGrid">
+        <!-- JS sẽ render các sản phẩm tương tự ở đây -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <h3>🏀 <span>Minh Hiếu Store</span></h3>
+        <p>Nơi cung cấp các sản phẩm bóng rổ chính hãng, chất lượng cao hàng đầu Việt Nam. Đồng hành cùng đam mê của bạn trên mọi sân đấu.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">F</a>
+          <a href="#" class="social-link" aria-label="Instagram">I</a>
+          <a href="#" class="social-link" aria-label="Youtube">Y</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Danh mục chính</h4>
+        <ul>
+          <li><a href="products.html">Bóng Rổ</a></li>
+          <li><a href="products.html">Giày Bóng Rổ</a></li>
+          <li><a href="products.html">Áo Đấu & Phụ Kiện</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Hỗ trợ khách hàng</h4>
+        <ul>
+          <li><a href="#">Chính sách giao hàng</a></li>
+          <li><a href="#">Chính sách bảo hành</a></li>
+          <li><a href="#">Hướng dẫn chọn size</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Liên hệ với chúng tôi</h4>
+        <p><strong>Địa chỉ:</strong> 123 Đường Sân Bóng, Quận 1, TP. Hồ Chí Minh</p>
+        <p><strong>Hotline:</strong> 0909.123.456</p>
+        <p><strong>Email:</strong> support@hieustore.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Minh Hiếu Store - Nơi đam mê tỏa sáng.</p>
+      <p>Thiết kế bởi Minh Hiếu</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/productsData.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>

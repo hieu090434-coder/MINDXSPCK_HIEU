@@ -21,17 +21,25 @@
         <span></span>
         <span></span>
       </button>
-      <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-        <li><a href="products.html" class="nav-link">Sản phẩm</a></li>
-        <li><a href="auth.html#login" class="nav-link" id="navLoginLink">Đăng nhập</a></li>
-        <li><a href="auth.html#register" class="nav-link" id="navRegisterLink">Đăng ký</a></li>
-        <li>
+      <!-- Menu chính (Giữa) -->
+      <div class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="products.html" class="nav-link">Sản phẩm</a></li>
+          <li><a href="about.html" class="nav-link">Về chúng tôi</a></li>
+        </ul>
+
+        <!-- Các nút chức năng (Phải) -->
+        <div class="nav-actions">
           <div class="cart-widget">
             Giỏ hàng <span class="cart-count">0</span>
           </div>
-        </li>
-      </ul>
+          <a href="auth.html" class="auth-btn" id="authLink">Tài khoản</a>
+          <button id="themeToggle" class="theme-toggle-btn" aria-label="Chuyển đổi giao diện Sáng/Tối">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -40,88 +48,79 @@
     
     <!-- Auth Section -->
     <section class="auth-wrapper">
-      <div class="auth-card">
-        
-        <!-- Auth Tabs Header -->
-        <div class="auth-tabs">
-          <button class="auth-tab active" data-tab="login">Đăng Nhập</button>
-          <button class="auth-tab" data-tab="register">Đăng Ký</button>
-        </div>
-        
-        <!-- Login Form Container -->
-        <div id="loginFormContainer" class="form-container active">
-          <form id="loginForm" class="auth-form" novalidate>
-            <!-- Username Input -->
+      <div class="auth-sliding-container" id="authSlidingContainer">
+        <!-- Register Form Container (Sign Up) -->
+        <div class="form-panel sign-up-panel">
+          <form id="registerForm" class="auth-form" novalidate>
+            <h2>Tạo Tài Khoản</h2>
+            <div class="social-auth">
+              <a href="#" class="social-btn">f</a>
+              <a href="#" class="social-btn">G+</a>
+              <a href="#" class="social-btn">in</a>
+            </div>
+            <span class="auth-hint">hoặc sử dụng email của bạn để đăng ký</span>
+            
             <div class="form-group">
-              <label for="username" class="form-label">Tên tài khoản hoặc Email</label>
-              <input type="text" id="username" class="input-control" placeholder="Nhập email hoặc tên đăng nhập">
-              <div class="error-message">Vui lòng nhập tài khoản.</div>
+              <input type="text" id="fullName" class="input-control" placeholder="Họ và tên">
+              <div class="error-message">Vui lòng nhập họ tên.</div>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" class="input-control" placeholder="Email">
+              <div class="error-message">Email không hợp lệ.</div>
+            </div>
+            <div class="form-group">
+              <input type="password" id="registerPassword" class="input-control" placeholder="Mật khẩu (Tối thiểu 6 ký tự)">
+              <div class="error-message">Mật khẩu quá ngắn.</div>
+            </div>
+            <div class="form-group">
+              <input type="password" id="confirmPassword" class="input-control" placeholder="Nhập lại mật khẩu">
+              <div class="error-message">Mật khẩu không khớp.</div>
             </div>
             
-            <!-- Password Input -->
+            <button type="submit" class="auth-btn">Đăng Ký</button>
+          </form>
+        </div>
+
+        <!-- Login Form Container (Sign In) -->
+        <div class="form-panel sign-in-panel">
+          <form id="loginForm" class="auth-form" novalidate>
+            <h2>Đăng Nhập</h2>
+            <div class="social-auth">
+              <a href="#" class="social-btn">f</a>
+              <a href="#" class="social-btn">G+</a>
+              <a href="#" class="social-btn">in</a>
+            </div>
+            <span class="auth-hint">hoặc sử dụng tài khoản của bạn</span>
+            
             <div class="form-group">
-              <label for="password" class="form-label">Mật khẩu</label>
-              <input type="password" id="loginPassword" class="input-control" placeholder="••••••••">
+              <input type="text" id="username" class="input-control" placeholder="Email hoặc tên đăng nhập">
+              <div class="error-message">Vui lòng nhập tài khoản.</div>
+            </div>
+            <div class="form-group">
+              <input type="password" id="loginPassword" class="input-control" placeholder="Mật khẩu">
               <div class="error-message">Vui lòng nhập mật khẩu.</div>
             </div>
             
-            <!-- Form Options -->
-            <div class="form-options">
-              <label class="remember-me">
-                <input type="checkbox" id="remember"> Ghi nhớ đăng nhập
-              </label>
-              <a href="#" class="forgot-password">Quên mật khẩu?</a>
-            </div>
-            
-            <!-- Submit Button -->
+            <a href="#" class="forgot-password">Quên mật khẩu?</a>
             <button type="submit" class="auth-btn">Đăng Nhập</button>
           </form>
-          
-          <div class="auth-footer">
-            Chưa có tài khoản? <button class="auth-link" onclick="switchAuthTab('register')">Đăng ký ngay</button>
-          </div>
         </div>
 
-        <!-- Register Form Container -->
-        <div id="registerFormContainer" class="form-container">
-          <form id="registerForm" class="auth-form" novalidate>
-            <!-- Full Name Input -->
-            <div class="form-group">
-              <label for="fullName" class="form-label">Họ và tên</label>
-              <input type="text" id="fullName" class="input-control" placeholder="Nhập họ và tên của bạn">
-              <div class="error-message">Vui lòng nhập họ tên.</div>
+        <!-- Overlay Container for sliding effect -->
+        <div class="overlay-container">
+          <div class="overlay">
+            <div class="overlay-panel overlay-left">
+              <h2>Chào mừng trở lại!</h2>
+              <p>Để giữ kết nối với chúng tôi, vui lòng đăng nhập bằng thông tin cá nhân của bạn</p>
+              <button class="auth-btn ghost" id="signInBtn">Đăng Nhập</button>
             </div>
-
-            <!-- Email Input -->
-            <div class="form-group">
-              <label for="email" class="form-label">Địa chỉ Email</label>
-              <input type="email" id="email" class="input-control" placeholder="example@gmail.com">
-              <div class="error-message">Vui lòng nhập địa chỉ email hợp lệ.</div>
+            <div class="overlay-panel overlay-right">
+              <h2>Chào bạn mới!</h2>
+              <p>Nhập thông tin cá nhân và bắt đầu hành trình mua sắm cùng Minh Hiếu Store</p>
+              <button class="auth-btn ghost" id="signUpBtn">Đăng Ký</button>
             </div>
-            
-            <!-- Password Input -->
-            <div class="form-group">
-              <label for="registerPassword" class="form-label">Mật khẩu</label>
-              <input type="password" id="registerPassword" class="input-control" placeholder="Tối thiểu 6 ký tự">
-              <div class="error-message">Mật khẩu phải chứa ít nhất 6 ký tự.</div>
-            </div>
-
-            <!-- Confirm Password Input -->
-            <div class="form-group">
-              <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
-              <input type="password" id="confirmPassword" class="input-control" placeholder="Nhập lại mật khẩu">
-              <div class="error-message">Mật khẩu nhập lại không khớp.</div>
-            </div>
-            
-            <!-- Submit Button -->
-            <button type="submit" class="auth-btn">Đăng Ký</button>
-          </form>
-          
-          <div class="auth-footer">
-            Đã có tài khoản? <button class="auth-link" onclick="switchAuthTab('login')">Đăng nhập ngay</button>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -167,6 +166,9 @@
       <p>Thiết kế bởi Minh Hiếu</p>
     </div>
   </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
 
   <!-- Vanilla JavaScript -->
   <script src="js/main.js"></script>

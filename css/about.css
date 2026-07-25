@@ -1,0 +1,287 @@
+/* --- About Us CSS - Premium Design --- */
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 20px rgba(249, 115, 22, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(249, 115, 22, 0.6); }
+  100% { box-shadow: 0 0 20px rgba(249, 115, 22, 0.2); }
+}
+
+@keyframes floatElement {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* 1. Hero Banner - Parallax & Glassmorphism */
+.about-hero {
+  position: relative;
+  height: 550px; /* Taller */
+  background: linear-gradient(rgba(10, 15, 30, 0.6), rgba(10, 15, 30, 0.8)), url('../images/basketball-hoop-net.jpg') center/cover no-repeat;
+  background-attachment: fixed; /* Parallax effect */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.about-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at center, rgba(249, 115, 22, 0.1) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 50px 60px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.about-hero-content h1 {
+  font-size: 56px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  /* Premium Gradient Text */
+  background: linear-gradient(135deg, #fff 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-hero-content p {
+  font-size: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+  color: #cbd5e1;
+  font-weight: 300;
+}
+
+/* 2. Story Section */
+.about-section {
+  max-width: var(--max-width);
+  margin: 100px auto;
+  padding: 0 30px;
+}
+
+.story-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.story-text {
+  animation: fadeUp 1s ease-out 0.3s backwards;
+}
+
+.story-text h2 {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 30px;
+  position: relative;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+.story-text h2::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 80px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-color), #ff9b44);
+  border-radius: 5px;
+}
+
+.story-text p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+.story-image {
+  background-color: var(--bg-surface);
+  border-radius: 40px;
+  padding: 15px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+  position: relative;
+  animation: fadeUp 1s ease-out 0.5s backwards;
+}
+
+.story-image::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: 20px;
+  bottom: 20px;
+  border: 2px solid var(--primary-color);
+  border-radius: 40px;
+  z-index: -1;
+}
+
+.story-image img {
+  width: 100%;
+  border-radius: 30px;
+  object-fit: cover;
+  display: block;
+  animation: floatElement 6s ease-in-out infinite;
+}
+
+/* 3. Features Section */
+.features-section {
+  background: linear-gradient(to bottom, var(--bg-surface), var(--bg-body));
+  padding: 100px 0;
+  position: relative;
+  border-top: 1px solid var(--border-color);
+}
+
+.features-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 30px;
+  text-align: center;
+}
+
+.features-container h2 {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 80px;
+  position: relative;
+  display: inline-block;
+}
+
+.features-container h2::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 60px;
+  content: '★';
+  color: var(--primary-color);
+  opacity: 0.1;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+
+.feature-box {
+  background-color: var(--bg-surface);
+  padding: 50px 40px;
+  border-radius: 30px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 1s ease-out 0.7s backwards;
+}
+
+.feature-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 5px;
+  background: linear-gradient(90deg, var(--primary-color), #ff9b44);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-20px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  border-color: transparent;
+  animation: glowPulse 2s infinite;
+}
+
+.feature-box:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-icon {
+  font-size: 60px;
+  margin-bottom: 30px;
+  display: inline-block;
+  background: var(--bg-body);
+  width: 100px;
+  height: 100px;
+  line-height: 100px;
+  border-radius: 50%;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  transition: transform 0.4s ease;
+}
+
+.feature-box:hover .feature-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.feature-box h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 20px;
+}
+
+.feature-box p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .story-container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    height: 450px;
+  }
+  
+  .about-hero-content {
+    padding: 40px 30px;
+    margin: 0 20px;
+  }
+  
+  .about-hero-content h1 {
+    font-size: 36px;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
